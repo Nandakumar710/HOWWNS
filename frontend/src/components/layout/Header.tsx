@@ -1,15 +1,33 @@
-import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useState, useEffect } from 'react';
 import { twMerge } from 'tailwind-merge';
 
+const navLinks = [
+  { name: 'Home', href: '#home' },
+  { name: 'About', href: '#about' },
+  { name: 'Services', href: '#services' },
+  { name: 'Portfolio', href: '#portfolio' },
+];
+
 export default function Header() {
+  const [activeSection, setActiveSection] = useState('home');
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+      setIsScrolled(window.scrollY > 20);
+
+      const sections = ['home', 'about', 'services', 'portfolio', 'contact'];
+      let current = 'home';
+      for (const section of sections) {
+        const el = document.getElementById(section);
+        if (el && window.scrollY >= el.offsetTop - 200) {
+          current = section;
+        }
+      }
+      setActiveSection(current);
     };
+
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -18,23 +36,40 @@ export default function Header() {
     <motion.header
       initial={{ y: -100 }}
       animate={{ y: 0 }}
-      transition={{ duration: 0.5, ease: "easeOut" }}
-      className={twMerge(
-        "fixed top-0 inset-x-0 z-50 transition-all duration-500",
-        isScrolled ? "glass py-4 shadow-xl" : "bg-transparent py-8"
-      )}
+      transition={{ duration: 0.8, ease: "easeOut" }}
+      className="fixed top-6 inset-x-0 z-50 flex justify-center px-4"
     >
-      <div className="container mx-auto px-6 max-w-6xl h-12 flex items-center justify-between">
-        <Link to="/" className="text-2xl tracking-tight font-bold text-white">
+      <div className={twMerge(
+        "flex items-center justify-between px-6 py-3 transition-all duration-500 rounded-full w-full max-w-5xl",
+        isScrolled ? "glass-pill" : "bg-transparent"
+      )}>
+        <a href="#home" className="text-xl tracking-tight font-bold text-white flex items-center gap-1">
           HOOWNS<span className="text-brand">.</span>
-        </Link>
-        <nav className="hidden md:flex gap-8 text-sm tracking-wide font-medium">
-          <Link to="/" className="transition-colors text-white/70 hover:text-white">Home</Link>
-          <Link to="/about" className="transition-colors text-white/70 hover:text-white">About</Link>
-          <Link to="/services" className="transition-colors text-white/70 hover:text-white">Services</Link>
-          <Link to="/portfolio" className="transition-colors text-white/70 hover:text-white">Portfolio</Link>
-          <Link to="/contact" className="transition-colors text-white/70 hover:text-white">Contact</Link>
+        </a>
+        
+        <nav className="hidden md:flex items-center gap-1 bg-white/5 rounded-full px-2 py-1 border border-white/5">
+          {navLinks.map((link) => (
+            <a
+              key={link.name}
+              href={link.href}
+              className={twMerge(
+                "px-4 py-2 rounded-full text-sm font-medium transition-all duration-300",
+                activeSection === link.href.substring(1)
+                  ? "bg-brand text-white shadow-[0_0_15px_var(--color-brand-glow)]"
+                  : "text-text-secondary hover:text-white hover:bg-white/10"
+              )}
+            >
+              {link.name}
+            </a>
+          ))}
         </nav>
+
+        <a 
+          href="#contact"
+          className="bg-white text-black px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-brand hover:text-white transition-all duration-300 shadow-[0_0_15px_rgba(255,255,255,0.2)] hover:shadow-[0_0_20px_var(--color-brand-glow)]"
+        >
+          Contact Us
+        </a>
       </div>
     </motion.header>
   );

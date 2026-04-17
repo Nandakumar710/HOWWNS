@@ -1,14 +1,28 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand: #007AFF;
-  --color-bg-primary: #121212;
-  --color-bg-secondary: #1a1a1a;
-  --color-text-primary: #f2f2f5;
-  --color-text-secondary: #A1A1AA;
+  --color-brand: #6366f1;
+  /* Indigo 500 */
+  --color-brand-light: #818cf8;
+  /* Indigo 400 */
+  --color-brand-glow: rgba(99, 102, 241, 0.5);
+  --color-accent: #8b5cf6;
+  /* Violet 500 */
+  --color-bg-primary: #09090b;
+  /* Zinc 950 */
+  --color-bg-secondary: #18181b;
+  /* Zinc 900 */
+  --color-text-primary: #f8fafc;
+  /* Slate 50 */
+  --color-text-secondary: #94a3b8;
+  /* Slate 400 */
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     @apply bg-[var(--color-bg-primary)] text-[var(--color-text-primary)] antialiased selection:bg-brand selection:text-white font-sans;
   }
@@ -16,11 +30,57 @@
 
 @layer utilities {
   .glass {
-    @apply bg-[var(--color-bg-secondary)]/60 backdrop-blur-md border border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.1)];
+    @apply bg-[var(--color-bg-secondary)]/40 backdrop-blur-xl border border-white/5 shadow-2xl;
+  }
+
+  .glass-card {
+    @apply bg-white/[0.02] backdrop-blur-md border border-white/10 shadow-xl relative overflow-hidden transition-all duration-300;
+  }
+
+  .glass-card:hover {
+    @apply border-brand/40 bg-white/[0.04] -translate-y-2;
+    box-shadow: 0 0 30px var(--color-brand-glow);
+  }
+
+  .glass-pill {
+    @apply bg-zinc-900/60 backdrop-blur-xl border border-white/10 shadow-2xl;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-brand via-accent to-brand-light;
   }
 }
 
 @keyframes shimmer {
-  0% { transform: translateX(-150%); }
-  100% { transform: translateX(150%); }
+  0% {
+    transform: translateX(-150%);
+  }
+
+  100% {
+    transform: translateX(150%);
+  }
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes pulse-glow {
+
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+
+  50% {
+    opacity: 0.8;
+  }
 }
